@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON ⇄ CSV Converter &amp; Viewer – Free Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>JSON ⇄ CSV Converter &amp; Viewer <span class="tag">FREE DEMO</span></h1>
+  <a class="buy" id="buyTop" href="#" target="_blank" rel="noopener">Buy the full version</a>
+</header>
+<div class="banner">Free demo: small inputs only (max <b>100 KB</b> and <b>200 rows</b>). Everything runs in your browser; nothing is uploaded.</div>
+
+<main>
+  <section class="left">
+    <div class="row between">
+      <h2>Input <small id="inInfo"></small></h2>
+      <div class="row">
+        <label class="btn">Load file<input type="file" id="file" accept=".json,.csv,.tsv,.txt,text/*,application/json" hidden></label>
+        <button id="sample" class="ghost">Sample</button>
+        <button id="clear" class="ghost">Clear</button>
+      </div>
+    </div>
+    <textarea id="input" spellcheck="false" rows="14" placeholder="Paste JSON or CSV here…"></textarea>
+    <div class="opts">
+      <label>Input is
+        <select id="fmt"><option value="auto">Auto-detect</option><option value="json">JSON</option><option value="csv">CSV</option></select>
+      </label>
+      <label>Delimiter
+        <select id="delim"><option value="auto">Auto (CSV input) / comma</option><option value=",">Comma ,</option><option value=";">Semicolon ;</option><option value="&#9;">Tab</option><option value="|">Pipe |</option></select>
+      </label>
+      <label class="chk"><input type="checkbox" id="header" checked> Header row</label>
+      <label class="chk"><input type="checkbox" id="types" checked> Detect numbers / true / false / null (CSV → JSON)</label>
+    </div>
+    <p class="hint">Nested JSON is flattened for CSV: <code>{"a":{"b":1},"c":[5,6]}</code> becomes columns <code>a.b</code>, <code>c.0</code>, <code>c.1</code>. Empty <code>{}</code>/<code>[]</code> stay as text, <code>null</code> becomes an empty cell.</p>
+  </section>
+
+  <section class="right">
+    <div class="row between">
+      <h2>Result <small id="dir"></small></h2>
+      <div class="row">
+        <button id="copy">Copy output</button>
+        <button class="locked" data-feature="Export">🔒 Export / download</button>
+        <button class="locked" data-feature="Batch convert">🔒 Batch convert</button>
+        <button class="locked" data-feature="Large files">🔒 Large files</button>
+      </div>
+    </div>
+    <div id="error" class="error" hidden></div>
+    <div id="notice" class="warn" hidden></div>
+    <div class="tabs">
+      <button class="tab active" data-view="table">Table</button>
+      <button class="tab" data-view="tree">JSON view</button>
+      <button class="tab" data-view="out">Converted text</button>
+    </div>
+    <div id="vTable" class="view tablewrap"></div>
+    <div id="vTree" class="view tree" hidden></div>
+    <pre id="vOut" class="view out" hidden></pre>
+  </section>
+</main>
+
+<div class="modal" id="modal" hidden>
+  <div class="box">
+    <h3 id="mTitle"></h3>
+    <p id="mText"></p>
+    <a class="buy" id="buyModal" href="#" target="_blank" rel="noopener">Buy the full version</a>
+    <button id="mClose" class="ghost">Keep using the demo</button>
+  </div>
+</div>
+
+<footer>Free demo: small files, JSON ⇄ CSV, views and copy-to-clipboard. Large files, batch conversion and file export are in the full version.</footer>
+<script src="app.js"></script>
+</body>
+</html>
