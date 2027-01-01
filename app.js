@@ -1,5 +1,5 @@
 (function () {
-  var BUY_URL = "https://tpt12.gumroad.com/l/YOURNAME"; // placeholder: fill in once the Gumroad listing exists
+  var BUY_URL = "https://tpt12.gumroad.com/l/json-csv-converter";
   var MAX_BYTES = 100 * 1024; // demo cap: input size
   var MAX_ROWS = 200;         // demo cap: data rows converted/shown
 
