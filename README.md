@@ -2,7 +2,7 @@
 
 Browser-based JSON/CSV converter and viewer. Static HTML/CSS/JS, no backend, works on GitHub Pages. Nothing is uploaded; all processing happens in your browser.
 
-**[Buy the full version](https://tpt12.gumroad.com/l/YOURNAME)** <!-- placeholder: fill in when the listing exists; also BUY_URL in app.js -->
+**[Buy the full version](https://tpt12.gumroad.com/l/json-csv-converter)** <!-- placeholder: fill in when the listing exists; also BUY_URL in app.js -->
 
 ## What the demo does
 - Paste or load a JSON or CSV file; format is auto-detected (or set manually)
